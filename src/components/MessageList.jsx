@@ -3,7 +3,11 @@ import Message from './Message';
 import './MessageList.css';
 
 const MessageList = ({ messages, currentUserId }) => {
-  const messagesEndRef = useRef(null);
+
+  //  const [showMenu, setShowMenu] = useState(false);
+
+  // const toggleMenu = () => setShowMenu((prev) => !prev);
+   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -34,6 +38,7 @@ const MessageList = ({ messages, currentUserId }) => {
       ))}
       <div ref={messagesEndRef} />
     </div>
+    
   );
 };
 

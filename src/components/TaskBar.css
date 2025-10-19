@@ -1,0 +1,30 @@
+.chat-taskbar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 6px 12px;
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+  gap: 8px;
+  position: sticky;
+  top: 0; /* Stick to top */
+  z-index: 20;
+}
+
+.taskbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.taskbar-btn:hover {
+  background-color: #eaeaea;
+  border-color: #999;
+}

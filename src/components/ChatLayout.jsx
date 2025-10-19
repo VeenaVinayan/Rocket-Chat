@@ -1,19 +1,31 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { getRooms, getMessages } from '../services/rocketchat';
+import { getRooms, getMessages , setUserStatus } from '../services/rocketchat';
 import RoomList from './RoomList';
 import MessageList from './MessageList';
 import MessageInput from './MessageInput';
 import './ChatLayout.css';
+import { toast } from 'react-toastify';
+import TaskBar from './TaskBar';
+import PinnedMessages from './PinnedMessages';
+import Profile from './Profile';
 
 const ChatLayout = () => {
-  const { authToken, userId, user, logout } = useAuth();
+  const { authToken, userId, user, username, logout } = useAuth();
   const [rooms, setRooms] = useState([]);
   const [currentRoom, setCurrentRoom] = useState(null);
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
+  const [ isOpen, setIsOpen] = useState(false);
+  const [ status, setStatus ]  =useState('Online');
+  const [ isPinned, setIsPinned ] = useState(false);
+  
+  const statuses = [
+    { label: "Online", value: "online", color: "green" },
+    { label: "Away", value: "away", color: "yellow" },
+    { label: "Offline", value: "offline", color: "red" }
+  ]; 
   // Load rooms on mount
   useEffect(() => {
     const loadRooms = async () => {
@@ -30,7 +42,7 @@ const ChatLayout = () => {
         } else {
           setError(result.error);
         }
-      } catch (err) {
+      } catch {
         setError('Failed to load rooms');
       } finally {
         setLoading(false);
@@ -52,9 +64,10 @@ const ChatLayout = () => {
         } else {
           setError(result.error);
         }
-      } catch (err) {
+      } catch {
         setError('Failed to load messages');
       }
+
     };
 
     loadMessages();
@@ -123,19 +136,37 @@ const ChatLayout = () => {
       </div>
     );
   }
-
+  const handleUserClick = ()=>{
+      setIsOpen(true);
+  }
+  const handleSelect = async (status) =>{
+     console.log('Selected !!',status);
+     setIsOpen(false);
+     const response = await setUserStatus(authToken,{message:"Update status",status,userId,username})
+     if(response){
+        setStatus(status);
+         toast.success('Change status successfully')
+     }
+  }
   return (
     <div className="chat-layout">
       <div className="chat-header">
         <div className="user-info">
-          <span className="user-name">{user?.name || user?.username}</span>
-          <span className="user-status">Online</span>
-        </div>
+          <span className="user-name" onClick={handleUserClick}>{user?.name || user?.username} </span>
+          <span className={`user-status ${status}`}>
+          <span
+            className={`status-indicator ${status}`}
+            style={{ marginRight: "6px" }}
+          ></span>
+          {status.charAt(0).toUpperCase() + status.slice(1)}
+        </span>
+       </div>
+       <TaskBar   onPinnedClick={() => setIsPinned(true)} />
+      
         <button onClick={handleLogout} className="logout-button">
           Logout
         </button>
       </div>
-      
       <div className="chat-content">
         <div className="sidebar">
           <RoomList 
@@ -144,7 +175,28 @@ const ChatLayout = () => {
             onRoomSelect={handleRoomSelect} 
           />
         </div>
-        
+         <PinnedMessages
+               isOpen={isPinned}
+               onClose={() => setIsPinned(false)}
+        />
+         {isOpen && (
+                //  <div className="status-popup">
+                //       <p className='user-name'>{ user.name }</p>
+                //       <p className='user-status'>Update status</p>
+                //       <hr />
+                //       {statuses.map((s) => (
+                //         <div
+                //           key={s.value}
+                //           className="status-item"
+                //           onClick={() => handleSelect(s.value)}
+                //         >
+                //           <span className={`status-indicator ${s.value}`}></span>
+                //           {s.label}
+                //         </div>
+                //       ))}
+                //  </div>
+                <Profile />
+            )}
         <div className="chat-area">
           {currentRoom ? (
             <>

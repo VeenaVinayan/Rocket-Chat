@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background-color: #f8f9fa;
+  background-color: #b4b8bd;
 }
 
 .chat-header {
@@ -33,7 +33,7 @@
 }
 
 .logout-button {
-  background: #dc3545;
+  background: #3b3a3a;
   color: white;
   border: none;
   padding: 8px 16px;
@@ -177,4 +177,98 @@
     padding: 12px 16px;
   }
 }
+
+/* .user-status */
+/* Container */
+.status-selector {
+  position: relative;
+  display: inline-block;
+  font-family: sans-serif;
+}
+
+/* Button */
+.status-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 9999px;
+  background-color: white;
+  cursor: pointer;
+  min-width: 100px;
+  justify-content: center;
+}
+
+/* Status circles */
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-indicator.online {
+  background-color: #16a34a; /* green */
+}
+.status-indicator.away {
+  background-color: #facc15; /* yellow */
+}
+.status-indicator.offline {
+  background-color: #dc2626; /* red */
+}
+
+/* Popup */
+.status-popup {
+  position: fixed;
+  left: 10px;
+  right:10px;
+  top:0px;
+  margin-top: 4px;
+  width: 150px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  z-index: 100;
+}
+
+/* Popup items */
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.status-item:hover {
+  background-color: #f3f4f6; /* light gray */
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .status-popup {
+    width: 120px;
+  }
+  .status-btn {
+    min-width: 80px;
+    padding: 6px 8px;
+  }
+}
+
+/* Status color */
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-indicator.online { background-color: #16a34a; }
+.status-indicator.away { background-color: #facc15; }
+.status-indicator.offline { background-color: #dc2626; }
+
 

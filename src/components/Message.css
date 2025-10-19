@@ -1,4 +1,4 @@
-.message-container {
+/* .message-container {
   display: flex;
   margin-bottom: 8px;
 }
@@ -100,7 +100,7 @@
 }
 
 /* Responsive design */
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
   .message-bubble {
     max-width: 85%;
     padding: 10px 14px;
@@ -119,3 +119,266 @@
   }
 }
 
+/* Three-dot icon (inside message bubble) */
+/* .menu-toggle {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+  margin-left: 8px;
+  transition: opacity 0.2s ease-in-out;
+} */
+
+/* Show icon only on hover */
+/* .message-bubble:hover .menu-toggle {
+  opacity: 0.8;
+}
+
+.menu-toggle:hover {
+  opacity: 1;
+} */
+
+/* Dropdown menu */
+/* .message-menu {
+  position: absolute;
+  top: 28px;
+  right: 6px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+  min-width: 140px;
+}
+
+.menu-item {
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #333;
+}
+
+.menu-item:hover {
+  background-color: #f0f0f0;
+} */
+
+/* Match dark bubble for own messages */
+/* .message-container.own .message-menu {
+  background: #f7f8ff;
+  color: #222;
+  border-color: #ccc;
+}  */
+
+/* ===========================
+   Message Container
+   =========================== */
+.message-container {
+  display: flex;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.message-container.own {
+  justify-content: flex-end;
+}
+
+.message-container.other {
+  justify-content: flex-start;
+}
+
+/* ===========================
+   Message Bubble
+   =========================== */
+.message-bubble {
+  max-width: 70%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.message-container.own .message-bubble {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.message-container.other .message-bubble {
+  background: white;
+  color: #333;
+  border: 1px solid #e1e5e9;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* ===========================
+   Header (Sender + Time + Menu)
+   =========================== */
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  position: relative;
+}
+
+.sender-name {
+  font-weight: 600;
+  font-size: 13px;
+  margin-right: 8px;
+}
+
+.message-container.own .sender-name {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.message-container.other .sender-name {
+  color: #667eea;
+}
+
+.message-time {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-left: auto;
+}
+
+/* ===========================
+   Options (⋮ Menu)
+   =========================== */
+.menu-toggle {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+  margin-left: 8px;
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Show ⋮ only on hover */
+.message-container:hover .menu-toggle {
+  opacity: 0.8;
+}
+
+/* Dropdown Menu */
+.message-menu {
+  position: absolute;
+  top: 28px;
+  right: 6px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  min-width: 140px;
+  animation: fadeIn 0.15s ease-in;
+}
+
+.menu-item {
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-item:hover {
+  background-color: #f0f0f0;
+}
+
+/* Match theme for own messages */
+.message-container.own .message-menu {
+  background: #f7f8ff;
+  color: #222;
+  border-color: #ccc;
+}
+
+/* Animation for smooth fade */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================
+   Message Content
+   =========================== */
+.message-content {
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+/* ===========================
+   Attachments
+   =========================== */
+.message-attachments {
+  margin-top: 8px;
+}
+
+.attachment {
+  margin-top: 8px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.message-container.own .attachment {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.attachment-image {
+  max-width: 100%;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.attachment-title {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.attachment-description {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* ===========================
+   Responsive Design
+   =========================== */
+@media (max-width: 768px) {
+  .message-bubble {
+    max-width: 85%;
+    padding: 10px 14px;
+  }
+
+  .message-content {
+    font-size: 13px;
+  }
+
+  .sender-name {
+    font-size: 12px;
+  }
+
+  .message-time {
+    font-size: 10px;
+  }
+
+  .menu-item {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+}

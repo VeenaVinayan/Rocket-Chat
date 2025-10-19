@@ -1,0 +1,85 @@
+.pinned-popup {
+  position: fixed;
+  top: 60px; /* below the top navbar / taskbar */
+  right: 20px;
+  width: 280px;
+  max-height: 400px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+}
+.no-pins{
+    font-weight: lighter;
+}
+.pinned-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pinned-header h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  padding: 2px;
+}
+
+.pinned-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.pinned-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 6px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 13px;
+  color: #333;
+}
+
+.pinned-item p {
+  margin: 0;
+  flex: 1;
+}
+
+.unpin-btn {
+  background: #f0f0f0;
+  border: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.unpin-btn:hover {
+  background: #e0e0e0;
+}
+
+/* Responsive for mobile */
+@media (max-width: 600px) {
+  .pinned-popup {
+    width: 220px;
+    top: 50px;
+    right: 10px;
+  }
+  .pinned-item {
+    font-size: 12px;
+  }
+}

@@ -152,3 +152,50 @@ export const logout = async (authToken, userId) => {
   }
 };
 
+export const setUserStatus = async(authToken,data) =>{
+   try{
+       await api.post('/users.setStatus',data,{
+         headers:getAuthHeaders(authToken, data.userId)
+       });
+      console.log("Success !!");
+       return  { success : true};
+   }catch(error){
+    console.log('Error occured !!')
+     return{
+       success:false,
+       error:error.response?.data?.error || 'Set Status Failed'
+     }
+   }
+}
+
+export const pinMessage = async (authToken, userId, messageId) => {
+  try {
+    const response = await api.post(
+      '/chat.pinMessage',
+      { messageId },
+      { headers: getAuthHeaders(authToken, userId) }
+    );
+
+    return { success: true, pinnedMessage: response.data.message };
+  } catch (error) {
+    console.log('Pin message error:', error.response?.data || error);
+    return { success: false, error: error.response?.data?.error || 'Pin message failed' };
+  }
+};
+
+export const deleteMessage = async(authToken,userId,data) =>{
+   try{
+       console.log("Params ::",data);
+       const response = await api.post('/chat.delete',data,
+      { headers: getAuthHeaders(authToken, userId) }  
+      );
+      console.log(response);
+      return { success: true, data : response.data.data}
+   }catch(err){
+    console.log(err);
+      return{
+         sucess:false,
+         error:err.response?.data?.error || 'Detele Message Error'
+      }
+   }
+}
